@@ -1,9 +1,8 @@
 :root {
-  --green: #b9d0c6;
-  --turf: #bff0c9;
-  --card: #ffffff;
+  --cream: #f2e8cf;
+  --leaf: #6ec486;
+  --forest: #1f5c43;
   --ink: #17261f;
-  --muted: #5c6b63;
   --flag: #f2c230;
 }
 
@@ -11,14 +10,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  /* outline: 6px solid #6a994e; */
 }
 
 body {
   min-height: 100vh;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   padding: 12px;
-  background: #f2e8cf;
+ background: var(--cream);
   color: var(--ink);
   font-family: system-ui, sans-serif;
   text-align: center;
