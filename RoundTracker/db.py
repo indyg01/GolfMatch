@@ -46,6 +46,12 @@ def list_rounds(user_id):
     conn.close()
     return rows
 
+def list_courses():
+    conn = sqlite3.connect("golf.db")
+    rows = conn.execute("SELECT id, name FROM courses ORDER BY name").fetchall()
+    conn.close()
+    return rows
+
 if __name__ == "__main__":
         for row in list_rounds(1):
             print(row)

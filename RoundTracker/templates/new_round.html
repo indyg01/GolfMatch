@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New round</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>New round</h1>
+  </header>
+
+  <main>
+    {% if errors %}
+    <div class="errors">
+      {% for e in errors %}
+      <p>{{ e }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" class="card">
+      <label>Course
+        <select name="course_id">
+          {% for c in courses %}
+          <option value="{{ c[0] }}">{{ c[1] }}</option>
+          {% endfor %}
+        </select>
+      </label>
+
+      <label>Date
+        <input type="date" name="played_on">
+      </label>
+
+      <div class="holes">
+        {% for n in range(1, 10) %}
+        <label>Hole {{ n }}
+          <input type="number" name="hole{{ n }}" min="1" max="15" inputmode="numeric">
+        </label>
+        {% endfor %}
+      </div>
+
+      <button type="submit">Save round</button>
+    </form>
+
+    <a href="{{ url_for('home') }}">Back to rounds</a>
+  </main>
+
+</body>
+</html>
